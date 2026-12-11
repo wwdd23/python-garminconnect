@@ -29,8 +29,10 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 # Load environment variables if defined
-email = os.getenv("EMAIL")
-password = os.getenv("PASSWORD")
+email = os.getenv("wwdd.23@163.com")
+password = os.getenv("Wudidehao@1")
+#email = os.getenv("EMAIL")
+#password = os.getenv("PASSWORD")
 api = None
 
 # Example selections and settings
@@ -125,7 +127,7 @@ def init_api(email, password):
             if not email or not password:
                 email, password = get_credentials()
 
-            api = Garmin(email, password)
+            api = Garmin(email, password, True)
             api.login()
 
             # Save session dictionary to json file for future use
@@ -265,8 +267,10 @@ def switch(api, i):
                     startdate.isoformat(), today.isoformat(), activitytype
                 )
 
+
                 # Download activities
                 for activity in activities:
+                    print(activity)
                     activity_id = activity["activityId"]
                     display_json(f"api.download_activities({activity_id})", api.download_activities(activity_id))
 
